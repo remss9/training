@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>Mon entraînement</title>
+<style>
+:root{--bg:#0b1220;--panel:#151f30;--panel2:#1d2a3e;--text:#f4f7fb;--muted:#a8b4c6;--accent:#70d6b2;--line:#2b3a50;--warn:#f4c46a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101a2b 0%,var(--bg) 45%);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px calc(22px + env(safe-area-inset-bottom))}
+main{max-width:760px;margin:auto}.top{padding:24px 4px 16px}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}h1{font-size:29px;margin:6px 0}p{line-height:1.45}.sub{color:var(--muted);margin:0}.tabs{display:flex;gap:8px;overflow:auto;padding:8px 0 14px;position:sticky;top:0;background:#0b1220ed;z-index:5}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:11px 16px;border-radius:13px;font-weight:700;white-space:nowrap}.tab.active{background:var(--accent);color:#082019;border-color:var(--accent)}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:10px 0}.card h2{margin:0 0 5px;font-size:20px}.muted{color:var(--muted)}.meta{font-size:13px;color:var(--muted);margin:5px 0 12px}.warm{background:#1b2b36;border-left:3px solid var(--accent);padding:12px;border-radius:10px;margin:12px 0;font-size:14px;line-height:1.5}.exercise{padding:14px 0;border-top:1px solid var(--line)}.exercise:first-of-type{border-top:0}.exhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.exname{font-weight:750}.dose{color:var(--accent);font-weight:750;font-size:14px;white-space:nowrap}.hint{color:var(--muted);font-size:13px;margin:6px 0 10px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fields label{font-size:12px;color:var(--muted)}input,textarea{width:100%;margin-top:5px;background:#0d1726;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;font:inherit;min-width:0}input:focus,textarea:focus{outline:2px solid var(--accent)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btn{border:0;border-radius:12px;padding:12px 15px;background:var(--accent);color:#082019;font-weight:800;font-size:14px}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.danger{background:#42252b;color:#ffd9df}.checkrow{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;margin-top:12px}.checkrow input{width:20px;height:20px;margin:0;accent-color:var(--accent)}.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--panel2);padding:12px;border-radius:12px}.stat strong{display:block;font-size:22px}.stat span{font-size:11px;color:var(--muted)}.historyitem{padding:12px 0;border-top:1px solid var(--line)}.small{font-size:12px}.footer{color:var(--muted);font-size:12px;text-align:center;padding:20px 4px}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+<div class="eyebrow">Suivi sportif • hors ligne</div>
+<h1>Mon entraînement</h1>
+<p class="sub">Musculation, force et prévention — garde le cap sans oublier tes séances.</p>
+</header>
+<nav class="tabs" aria-label="Programmes">
+<button class="tab active" data-tab="A">Séance A</button>
+<button class="tab" data-tab="B">Séance B</button>
+<button class="tab" data-tab="C">Séance C</button>
+<button class="tab" data-tab="suivi">Mon suivi</button>
+</nav>
+<section id="program"></section>
+<section id="tracking" class="hidden"></section>
+<div class="footer">Données enregistrées uniquement sur cet iPhone, dans le navigateur. Pense à exporter tes données si tu changes de téléphone.</div>
+</main>
+<script>
+const programs={
+A:{title:"Force générale",duration:"45–55 min",goal:"Construire une base de force utile au rugby, au trail et au vélo.",warm:"Échauffement (8–10 min) : 3 min de vélo ou marche rapide, mobilité hanches/chevilles/épaules 2 min, puis 2 à 4 séries de montée en charge sur le premier exercice (barre à vide ou léger, puis progressif).",items:[
+["Squat ou presse","3 × 5–8","RIR 2–3. Garde une amplitude confortable et sans douleur au genou. Sur presse, contrôle la descente."],
+["Développé couché","3 × 6–10","Omoplates stables, pieds ancrés. Garde 2 répétitions en réserve."],
+["Tirage horizontal","3 × 8–12","Tire les coudes vers l’arrière sans hausser les épaules."],
+["Soulevé de terre roumain","2 × 6–10","Hanches vers l’arrière, dos neutre, mouvement contrôlé."],
+["Pallof press ou gainage","2 séries","Pallof : 10–12 répétitions par côté. Gainage : 30–45 secondes."]
+]},
+B:{title:"Hypertrophie haut du corps",duration:"45–50 min",goal:"Développer et conserver la masse musculaire, notamment épaules, dos et bras.",warm:"Échauffement (7–8 min) : 3 min de cardio léger, rotations contrôlées des épaules, mobilité scapulaire, puis 1–2 séries légères des premiers mouvements.",items:[
+["Développé incliné haltères","3 × 8–12","Descente contrôlée, amplitude confortable."],
+["Tirage vertical ou tractions assistées","3 × 8–12","Épaules basses, contrôle du retour."],
+["Développé épaules prise neutre","2 × 8–12","Prise neutre, sans douleur. Réduis l’amplitude si nécessaire."],
+["Presse à cuisses","3 × 8–12","Complément du squat pour développer les quadriceps. Contrôle la descente et garde une amplitude confortable."],
+["Leg curl","3 × 10–15","Travail direct des ischios en flexion du genou. Contrôle la phase de retour."],
+["Élévations latérales","3 × 12–20","Charge légère, mouvement propre, sans élan."],
+["Curl biceps","2 × 10–15","Coudes stables."],
+["Extension triceps à la poulie","2 × 10–15","Épaules fixes, extension contrôlée."]
+]},
+C:{title:"Préparation physique (facultative)",duration:"25–35 min",goal:"Compléter le travail de force avec de la puissance, des appuis et du gainage, uniquement lorsque la récupération le permet.",warm:"Échauffement (5–7 min) : marche rapide ou vélo léger, mobilité chevilles/hanches, activation fessiers et gainage.",items:[
+["Sauts verticaux contrôlés","3 × 3","Travail explosif, uniquement lorsque tu es frais. Réception souple et arrêt dès que la qualité baisse."],
+["Split squat ou step-up","2 × 8 / jambe","Amplitude indolore, mouvement lent. Remplace par presse légère si besoin."],
+["Mollets debout","2 × 12–20","Pause en haut, descente contrôlée."],
+["Face pull ou tirage léger","2 × 12–15","Travail propre des épaules et du haut du dos."],
+["Gainage latéral","2 × 30–40 s / côté","Corps aligné, respiration régulière."]
+]}
+};
+let current="A";
+const storeKey="monEntrainementV1";
+let data=JSON.parse(localStorage.getItem(storeKey)||'{"logs":[],"done":[]}');
+function save(){localStorage.setItem(storeKey,JSON.stringify(data))}
+function dateNow(){return new Date().toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"})}
+function renderProgram(key){
+ current=key; const p=programs[key];
+ document.getElementById("program").classList.remove("hidden");
+ document.getElementById("tracking").classList.add("hidden");
+ document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===key));
+ let html=`<div class="card"><h2>${p.title}</h2><div class="meta">${p.duration} · ${p.items.length} exercices</div><p class="muted">${p.goal}</p><div class="warm"><strong>Échauffement</strong><br>${p.warm}</div>`;
+ p.items.forEach((it,i)=>{
+ const saved=(data.draft||{})[key+"-"+i]||{};
+ html+=`<div class="exercise"><div class="exhead"><div class="exname">${i+1}. ${it[0]}</div><div class="dose">${it[1]}</div></div><div class="hint">${it[2]}</div><div class="fields"><label>Charge utilisée<input inputmode="decimal" placeholder="ex. 40 kg" value="${esc(saved.weight||"")}" data-field="weight" data-id="${key}-${i}"></label><label>Répétitions réalisées<input inputmode="text" placeholder="ex. 8 / 8 / 7" value="${esc(saved.reps||"")}" data-field="reps" data-id="${key}-${i}"></label></div></div>`;
+ });
+ html+=`<label class="checkrow"><input type="checkbox" id="sessionDone" ${data.done.includes(key+"|"+new Date().toDateString())?"checked":""}> Séance terminée aujourd’hui</label><div class="actions"><button class="btn" onclick="saveSession()">Enregistrer la séance</button><button class="btn secondary" onclick="clearDraft()">Effacer les saisies</button></div></div><div class="card"><strong>Repère d’intensité</strong><p class="muted small">Sur les exercices principaux, vise 2 à 3 répétitions en réserve (RIR 2–3). Sur le haut du corps, reste généralement à 1–3 répétitions en réserve. Évite l’échec systématique.</p><strong>Progression</strong><p class="muted small">Quand tu atteins le haut de la fourchette sur toutes les séries avec une bonne technique, augmente légèrement la charge la séance suivante. Note aussi ton ressenti et ta récupération.</p></div>`;
+ document.getElementById("program").innerHTML=html;
+ document.querySelectorAll("[data-field]").forEach(el=>el.addEventListener("input",()=>{
+ data.draft=data.draft||{};data.draft[el.dataset.id]=data.draft[el.dataset.id]||{};data.draft[el.dataset.id][el.dataset.field]=el.value;save();
+ }));
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function saveSession(){
+ const today=new Date().toDateString(), key=current+"|"+today;
+ const values={};(data.draft||{});programs[current].items.forEach((it,i)=>values[it[0]]=(data.draft||{})[current+"-"+i]||{});
+ data.logs.unshift({program:current,title:programs[current].title,date:dateNow(),values,done:document.getElementById("sessionDone").checked});
+ data.logs=data.logs.slice(0,100);
+ if(document.getElementById("sessionDone").checked&&!data.done.includes(key))data.done.push(key);
+ if(!document.getElementById("sessionDone").checked)data.done=data.done.filter(x=>x!==key);
+ save();alert("Séance enregistrée !");
+}
+function clearDraft(){if(!confirm("Effacer les charges et répétitions saisies pour cette séance ?"))return;programs[current].items.forEach((_,i)=>delete (data.draft||{})[current+"-"+i]);save();renderProgram(current)}
+function renderTracking(){
+ document.getElementById("program").classList.add("hidden");document.getElementById("tracking").classList.remove("hidden");
+ document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab==="suivi"));
+ let total=data.logs.length, done=data.logs.filter(x=>x.done).length;
+ let html=`<div class="card"><h2>Mon suivi</h2><div class="stats"><div class="stat"><strong>${total}</strong><span>Séances enregistrées</span></div><div class="stat"><strong>${done}</strong><span>Séances validées</span></div><div class="stat"><strong>${total-done}</strong><span>Non cochées</span></div></div><div class="actions"><button class="btn secondary" onclick="exportData()">Exporter mes données</button><label class="btn secondary" style="display:inline-block">Importer<input type="file" accept="application/json" style="display:none" onchange="importData(event)"></label></div></div>`;
+ if(!data.logs.length)html+=`<div class="card muted">Tes séances apparaîtront ici après le premier enregistrement.</div>`;
+ data.logs.forEach((log,idx)=>{html+=`<div class="card historyitem"><div class="exhead"><strong>${esc(log.title)}</strong><span class="small muted">${esc(log.date)}</span></div><div class="meta">${log.done?"✓ Séance terminée":"Séance enregistrée"}</div>`;
+ Object.entries(log.values||{}).forEach(([name,v])=>{if(v.weight||v.reps)html+=`<div class="small">${esc(name)} : ${esc(v.weight||"—")} · ${esc(v.reps||"—")}</div>`});
+ html+=`<div class="actions"><button class="btn danger" onclick="deleteLog(${idx})">Supprimer</button></div></div>`});
+ html+=`<div class="card"><strong>Conseils de récupération</strong><p class="muted small">Si rugby, course ou vélo sont déjà chargés, allège ou reporte la séance C. Garde les jambes à environ 3 répétitions en réserve pendant les semaines intenses. La séance C reste facultative : saute-la si le rugby, la course ou le vélo ont déjà généré beaucoup de fatigue. Adapte tout exercice qui provoque une douleur.</p></div>`;
+ document.getElementById("tracking").innerHTML=html;
+}
+function deleteLog(i){if(confirm("Supprimer cette séance de l’historique ?")){data.logs.splice(i,1);save();renderTracking()}}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="mon-entrainement-sauvegarde.json";a.click();URL.revokeObjectURL(url)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.logs)||!Array.isArray(x.done))throw 0;if(confirm("Remplacer les données actuelles par cette sauvegarde ?")){data=x;save();renderTracking()}}catch(_){alert("Fichier de sauvegarde invalide.")}};r.readAsText(f)}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>b.dataset.tab==="suivi"?renderTracking():renderProgram(b.dataset.tab)));
+renderProgram("A");
+</script>
+</body></html>
