@@ -23,9 +23,11 @@ main{max-width:760px;margin:auto}.top{padding:24px 4px 16px}.eyebrow{color:var(-
 <button class="tab" data-tab="B">Séance B</button>
 <button class="tab" data-tab="C">Séance C</button>
 <button class="tab" data-tab="suivi">Mon suivi</button>
+<button class="tab" data-tab="exos">Exercices</button>
 </nav>
 <section id="program"></section>
-<section id="tracking" class="hidden"></section>\n<section id="library" class="hidden"></section>
+<section id="tracking" class="hidden"></section>
+<section id="library" class="hidden"></section>
 <div class="footer">Données enregistrées uniquement sur cet iPhone, dans le navigateur. Pense à exporter tes données si tu changes de téléphone.</div>
 </main>
 <script>
@@ -101,7 +103,8 @@ function renderLibrary(){
  exerciseGuide.forEach((e,i)=>{html+='<article class="card libcard"><h3>'+e[0]+'</h3><div class="diagram">'+diagram(e[1])+'</div><p class="steps"><strong>Exécution :</strong> '+e[2]+'</p><p class="steps"><strong>À éviter :</strong> '+e[3]+'</p></article>'});
  html+='</div>';document.getElementById("library").innerHTML=html;
 }
-\nfunction renderProgram(key){
+
+function renderProgram(key){
  current=key; const p=programs[key];
  document.getElementById("program").classList.remove("hidden");
  document.getElementById("tracking").classList.add("hidden");
